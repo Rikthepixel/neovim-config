@@ -2,15 +2,40 @@
 --- @type LazyPluginSpec[]
 return {
 	{
-		"nvim-treesitter/nvim-treesitter",
+		"folke/todo-comments.nvim",
 		event = "BufEnter",
-		branch = "master",
-		build = ":TSUpdate",
-		main = "nvim-treesitter.configs",
+		--- @module "todo-comments"
+		--- @type TodoOptions
 		--- @diagnostic disable-next-line: missing-fields
-		--- @type TS.CONF
-		opts = {
-			ensure_installed = {
+		opts = { signs = false },
+	},
+	{
+		"nvim-treesitter/nvim-treesitter",
+		-- event = "BufEnter",
+		lazy = false,
+		branch = "main",
+
+		build = ":TSUpdate",
+		--- @type TSConfig
+		opts = {},
+		init = function()
+			vim.api.nvim_create_autocmd("FileType", {
+				callback = function()
+					pcall(vim.treesitter.start)
+					vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+					local treesitter = require("nvim-treesitter")
+					local filetype = vim.bo.filetype
+
+					if not vim.tbl_contains(treesitter.get_available(), filetype) then
+						return
+					end
+
+					treesitter.install({ filetype })
+				end,
+			})
+		end,
+		config = function()
+			local ensure_installed = {
 				"html",
 				"css",
 				"lua",
@@ -42,23 +67,13 @@ return {
 				"ssh_config",
 				"dockerfile",
 				"terraform",
-			},
-			sync_install = false,
-			highlight = {
-				enable = true,
-				use_languagetree = true,
-			},
-            additional_vim_regex_highlighting = false,
-			indent = { enable = true },
-			incremental_selection = {
-				enable = true,
-				keymaps = {
-					init_selection = "<C-l>",
-					node_incremental = "<C-l>",
-					node_decremental = "<C-h>",
-				},
-			},
-		},
+			}
+
+			local treesitter = require("nvim-treesitter")
+
+			treesitter.setup()
+			treesitter.install(ensure_installed)
+		end,
 	},
 	{
 		"jxnblk/vim-mdx-js",

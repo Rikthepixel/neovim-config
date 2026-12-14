@@ -25,9 +25,9 @@ vim.opt.incsearch = true
 vim.opt.guifont = "RobotoMono Nerd Font"
 
 -- Bootstrap file format
-vim.api.nvim_set_option("fileformats", "unix,dos,mac")
+vim.api.nvim_set_option_value("fileformats", "unix,dos,mac", {})
 
--------- 
+--------
 vim.opt.laststatus = 3 -- global statusline
 vim.opt.showmode = false
 
@@ -55,9 +55,9 @@ vim.opt.synmaxcol = 500
 
 -- go to previous/next line with h,l,left arrow and right arrow
 -- when cursor reaches end/beginning of line
-vim.opt.whichwrap:append "<>[]hl"
+vim.opt.whichwrap:append("<>[]hl")
 
 -- interval for writing swap file to disk, also used by gitsigns
 vim.opt.updatetime = 100
 
-vim.o.winborder = 'rounded'
+vim.o.winborder = "rounded"

@@ -8,24 +8,20 @@ return {
 		opts = {
 			library = {
 				-- "~/Documents/Repositories/lokaal-copilot.nvim",
-				"~/Documents/Repositories/copilot-rules.nvim",
 				{ path = "${3rd}/luv/library", words = { "vim%.uv" } },
 			},
 		},
 	},
+
 	{
 		"windwp/nvim-ts-autotag",
 		event = { "BufEnter", "BufNewFile", "BufReadPre" },
-		opts = {
-			opts = {
-				enable_close_on_slash = true,
-			},
-		},
+		opts = { opts = { enable_close_on_slash = true } },
 	},
 	{
 		"windwp/nvim-autopairs",
 		event = "InsertEnter",
-		opts = { disable_filetype = { "TelescopePrompt", "spectre_panel", "snacks_picker_input", "NvimTree_1" } },
+		opts = { disable_filetype = { "TelescopePrompt", "spectre_panel", "snacks_picker_input", "NvimTree" } },
 	},
 	{
 		"saghen/blink.cmp",
@@ -78,6 +74,7 @@ return {
 			sources = {
 				default = {
 					-- "copilot",
+					"jupynium",
 					"lazydev",
 					"lsp",
 					"path",
@@ -90,6 +87,13 @@ return {
 						module = "lazydev.integrations.blink",
 						-- score_offset = 100,
 					},
+
+					jupynium = {
+						name = "Jupynium",
+						module = "jupynium.blink_cmp",
+						-- Consider higher priority than LSP
+						score_offset = 100,
+					},
 					-- copilot = {
 					-- 	name = "copilot",
 					-- 	module = "blink-copilot",
@@ -98,7 +102,7 @@ return {
 					-- },
 				},
 				per_filetype = {
-					-- codecompanion = { "codecompanion" },
+					codecompanion = { "codecompanion" },
 				},
 			},
 

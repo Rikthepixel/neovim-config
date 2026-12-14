@@ -3,5 +3,8 @@
         "vim",
         "require",
         "Snacks"
+    ],
+    "diagnostics.disable": [
+        "missing-fields"
     ]
 }

@@ -16,18 +16,27 @@ return {
 			dim = {},
 			scratch = {},
 
-			-- UI
+            -- GIT
+            git = {},
 			statuscolumn = {},
+
+			-- UI
 			dashboard = {},
-			notifier = {},
+			-- notifier = {},
 			terminal = {},
 
 			-- Fixes
 			rename = {},
 			bigfile = {},
 		},
-
 		keys = {
+{
+				"<leader>gB",
+				function()
+					Snacks.git.blame_line()
+				end,
+				desc = "[g]it [B]lame",
+			},
 			{
 				"<leader>cR",
 				function()

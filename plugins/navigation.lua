@@ -13,21 +13,6 @@ local function toggle_file_mark(file_path)
 	harpoon_list:add(search_item)
 end
 
-local function telescope_toggle_file_mark()
-	local entry = require("telescope.actions.state").get_selected_entry()
-	if not entry then
-		return
-	end
-
-	local entry_text = entry[1]
-	local _, colonIdx = string.find(entry_text, ":")
-	if colonIdx then
-		entry_text = string.sub(entry_text, 1, colonIdx - 1)
-	end
-
-	toggle_file_mark(entry_text)
-end
-
 local file_mark_goto_keys = {}
 for i = 1, 10 do
 	local num = i == 10 and 0 or i
@@ -84,7 +69,7 @@ return {
 	{
 		"nvim-tree/nvim-tree.lua",
 		lazy = false,
-		version = "v1.15",
+		version = "v1.*",
 		keys = {
 			{
 				"<leader>fb",
@@ -92,6 +77,13 @@ return {
 					require("nvim-tree.api").tree.toggle({ find_file = true })
 				end,
 				desc = "[F]ind [B]rowser",
+			},
+		},
+
+		dependencies = {
+			{
+				"rikthepixel/lsp-file-operations.nvim",
+				dependencies = { "nvim-lua/plenary.nvim" },
 			},
 		},
 
@@ -116,34 +108,16 @@ return {
 					open_file = { quit_on_open = true },
 				},
 				filesystem_watchers = {
-					ignore_dirs = function(path)
-						local ignored = {
-							{ "node_modules", root = "package.json" },
-							{ "vendor", root = "composer.json" },
-							".git",
-							"dist",
-						}
-
-						for _, ignore_dirs in ipairs(ignored) do
-							ignore_dirs = type(ignore_dirs) == "table" and ignore_dirs or { ignore_dirs }
-
-							local matched = false
-							for _, dir in ipairs(ignore_dirs) do
-								if vim.fn.match(path, dir) ~= -1 then
-									matched = true
-									break
-								end
-							end
-
-							if type(ignore_dirs.root) ~= "string" or not matched then
-								return matched
-							end
-
-							-- Check if root file exists in the directory
-							local root_signature = vim.fs.joinpath(vim.fs.dirname(path), vim.fs.normalize(ignore_dirs.root))
-							return not not vim.uv.fs_stat(root_signature)
-						end
-					end,
+					ignore_dirs = {
+						"node_modules",
+						"vendor",
+						".git",
+                        -- Output
+						"dist",
+                        -- Cache
+						".turbo",
+						".phpunit.cache",
+					},
 				},
 				filters = {
 					git_ignored = false,
@@ -192,7 +166,7 @@ return {
 			},
 		},
 		cmd = { "Telescope" },
-		version = "0.1.*",
+		version = "0.2.*",
 		opts = function()
 			return {
 				defaults = {
